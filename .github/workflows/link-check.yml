@@ -1,0 +1,31 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # every Monday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check links and update index.html
+        run: node scripts/check-links.mjs
+      - name: Open a pull request with the changes
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/link-check
+          delete-branch: true
+          commit-message: "chore: update link-check results"
+          title: "chore: update link-check results"
+          body-path: ${{ runner.temp }}/link-report.md
+          add-paths: index.html
