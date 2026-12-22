@@ -1,0 +1,28 @@
+name: Report a broken link or wrong quota
+description: A link is dead, or a free quota / key requirement has changed
+title: "[Fix] "
+labels: ["fix"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Entry name
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - Link is dead / redirects somewhere else
+        - Free quota changed
+        - Key requirement changed
+        - The service shut down
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you see, and where can it be confirmed (a link to the provider's page)?
