@@ -1,0 +1,52 @@
+name: Suggest an API
+description: Suggest a free API or dataset to add to the directory
+title: "[API] "
+labels: ["new-api"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Example API
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official docs or sign-up link
+      description: The provider's own page, not a blog post or aggregator.
+      placeholder: https://example.com/docs
+    validations:
+      required: true
+  - type: dropdown
+    id: key
+    attributes:
+      label: Key requirement
+      options:
+        - No key
+        - Free key
+        - Free account (login)
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      placeholder: e.g. Dev Tools, Weather, Maps & Geo
+  - type: textarea
+    id: quota
+    attributes:
+      label: Free quota / limits
+      description: Quote the provider's own page and say when a figure is approximate.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What is it good for?
+      description: One or two sentences. Burmese or English is fine.
+  - type: input
+    id: verified
+    attributes:
+      label: Where did you verify the limits?
+      placeholder: Link to the pricing / limits page
